@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHILCORE / Next-Gen Spaces</title>
+    <!-- Подключаем современные шрифты Syne и Space Grotesk через Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        /* Современный сброс настроек браузера */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Плавная прокрутка для всей страницы */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Стильный темный фон и высокотехнологичный шрифт Space Grotesk для текста */
+        body {
+            background-color: #050507;
+            color: #a0a0aa;
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            padding-top: 110px;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Плавающий блок меню */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 600px;
+            background: rgba(15, 15, 20, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 14px 28px;
+            border-radius: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #ffffff;
+        }
+
+        .logo span {
+            color: #a855f7;
+        }
+
+        /* Главный экран */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 80px;
+            padding-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .hero-text { display: flex; flex-direction: column; align-items: center; }
+        }
+
+        /* Применяем широкий футуристичный шрифт Syne для главного заголовка */
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 58px;
+            font-weight: 800;
+            line-height: 0.95;
+            color: #ffffff;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #f3e5ab, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #71717a;
+            margin-bottom: 30px;
+            max-width: 400px;
+        }
+
+        /* Кнопка с мягкой интерактивной анимацией */
+        .btn {
+            display: inline-block;
+            background: #ffffff;
+            color: #000000;
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn:hover {
+            background: #f3e5ab;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(243,229,171,0.25);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Интерактивный слайдер */
+        .slider-container {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: 24px;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            background: #0c0c14;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* Настройка картинок внутри слайдера */
+        .slide img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            filter: brightness(0.45) contrast(1.05); 
+            z-index: 1;
+        }
+
+        .slide-concept-text {
+            position: relative;
+            z-index: 2;
+            font-size: 11px;
+            letter-spacing: 6px;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .slider-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 100px;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        /* Раздел Калькулятора */
+        .section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #a855f7;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .section-heading {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 32px;
+            letter-spacing: -1px;
+        }
+
+        .calc-block {
+            background: #0f0f12;
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 32px;
+            padding: 32px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+        }
+
+        /* Сетка выбора тарифа */
+        .radio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .radio-card {
+            background: #141419;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .radio-card:hover {
+            border-color: rgba(168, 85, 247, 0.6);
+            background: #171721;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.15);
+        }
+
+        .radio-card.active-card {
+            border-color: #a855f7;
+            background: rgba(168, 85, 247, 0.05);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+        }
+
+        .radio-card input {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            accent-color: #a855f7;
+        }
+
+        .radio-card .title {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .radio-card .price {
+            color: #71717a;
+            font-size: 12px;
+        }
+
+        /* Ползунок */
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .slider-header span {
+            background: rgba(168,85,247,0.1);
+            color: #f3e5ab;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 4px;
+            /* Динамический градиент ползунка через переменную --progress */
+            background: linear-gradient(to right, #f3e5ab var(--progress, 0%), #27272a var(--progress, 0%));
+            border-radius: 100px;
+            appearance: none;
+            -webkit-appearance: none;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #f3e5ab;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 15px #f3e5ab;
+        }
+
+        /* Итоговая панель */
+        .total-panel {
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .total-price {
+            font-size: 38px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .total-price span {
+            color: #f3e5ab;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Модальное окно */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.modal-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-window {
+            background: #0f0f12;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 32px;
+            border-radius: 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            margin: 0 20px;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.modal-open .modal-window {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-window h3 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- МЕНЮ -->
+    <header>
+        <div class="logo">PHIL<span>CORE</span></div>
+        <div style="font-size: 9px; font-weight: 700; color: #71717a; letter-spacing: 2px;">TYPOGRAPHY CORE</div>
+    </header>
+
+    <div class="container">
+
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>DESIGN<br>THAT<br><span>FEELS</span></h1>
+                <p>Ультрасовременные цифровые пространства и премиум ремонт.</p>
+                <a href="#calc" class="btn">Рассчитать</a>
+            </div>
+            <!-- АВТОНОМНЫЙ ГРАДИЕНТНЫЙ СЛАЙДЕР С ЛОКАЛЬНЫМИ КАРТИНКАМИ -->
+            <div class="slider-container">
+                <div class="slider-overlay" id="slideLabel">Concept // Living Room</div>
+
+                <div class="slide active">
+                    <img src="living.jpg" alt="Living Room">
+                    <div class="slide-concept-text">LIVING ROOM RENDER</div>
+                </div>
+
+                <div class="slide">
+                    <img src="kitchen.jpg" alt="Kitchen">
+                    <div class="slide-concept-text">KITCHEN ARCHITECTURE</div>
+                </div>
+
+                <div class="slide">
+                    <img src="bedroom.jpg" alt="Bedroom">
+                    <div class="slide-concept-text">PREMIUM BEDROOM</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КАЛЬКУЛЯТОР -->
+        <section id="calc" class="calc-block">
+            <div class="section-title">// Parametric System</div>
+            <div class="section-heading">Конфигуратор бюджета</div>
+
+            <!-- 1. Выбор типа (Расширенная сетка с уникальными ID карточек) -->
+            <div class="radio-grid">
+                <label class="radio-card active-card" id="card-1">
+                    <input type="radio" name="repairType" value="15000" checked>
+                    <span class="title">Минимализм</span>
+                    <span class="price">15 000 ₽/м²</span>
+                </label>
+                <label class="radio-card" id="card-2">
+                    <input type="radio" name="repairType" value="20000">
+                    <span class="title">Soft Minimal</span>
+                    <span class="price">20 000 ₽/м²</span>
+                </label>
+                <label class="radio-card" id="card-3">
+                    <input type="radio" name="repairType" value="25000">
+                    <span class="title">Хай-тек</span>
+                    <span class="price">25 000 ₽/м²</span>
+                </label>
+                <label class="radio-card" id="card-4">
+                    <input type="radio" name="repairType" value="30000">
+                    <span class="title">Japandi</span>
+                    <span class="price">30 000 ₽/м²</span>
+                </label>
+                <label class="radio-card" id="card-5">
+                    <input type="radio" name="repairType" value="45000">
+                    <span class="title">Cyber Industrial</span>
+                    <span class="price">45 000 ₽/м²</span>
+                </label>
+            </div>
+
+            <!-- 2. Ползунок -->
+            <div>
+                <div class="slider-header">
+                    <div class="section-title" style="margin: 0;">масштаб</div>
+                    <span id="areaValue">50 м²</span>
+                </div>
+                <input type="range" id="areaRange" min="20" max="250" value="50">
+            </div>
+
+            <!-- 3. Итог -->
+            <div class="total-panel">
+                <div>
+                    <div class="section-title" style="margin-bottom: 4px;">Итоговый объем:</div>
+                    <div class="total-price"><span id="totalPrice">750 000</span> ₽</div>
+                </div>
+                <button onclick="openModal()" class="btn" style="border: none; cursor: pointer;">Смета</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО С ДИНАМИЧЕСКИМИ ДАННЫМИ -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-window">
+            <div style="font-size: 40px; margin-bottom: 16px;">⚡</div>
+            <h3 style="color: #ffffff; font-size: 22px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.5px;">PHILCORE Смета</h3>
+            
+            <!-- Таблица сметы -->
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; text-align: left; margin-bottom: 24px; font-size: 14px; line-height: 1.8;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 6px; margin-bottom: 6px;">
+                    <span style="color: #71717a;">Выбранный стиль:</span>
+                    <span id="modalStyle" style="color: #ffffff; font-weight: 700;">—</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 6px; margin-bottom: 6px;">
+                    <span style="color: #71717a;">Общая площадь:</span>
+                    <span id="modalArea" style="color: #f3e5ab; font-weight: 700;">—</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-top: 4px;">
+                    <span style="color: #71717a;">Итоговый бюджет:</span>
+                    <span id="modalTotal" style="color: #a855f7; font-weight: 700;">—</span>
+                </div>
+            </div>
+
+            <p style="color: #71717a; font-size: 13px; margin-bottom: 24px; line-height: 1.4;">Параметры проекта успешно зафиксированы в архитектурной системе.</p>
+            <button onclick="closeModal()" class="btn" style="padding: 12px 32px; font-size: 11px; cursor: pointer; width: 100%;">Отлично</button>
+        </div>
+    </div>
+
+    <!-- ВСЯ ЛОГИКА СИСТЕМЫ -->
+    <script>
+        const areaRange = document.getElementById('areaRange');
+        const areaValue = document.getElementById('areaValue');
+        const totalPrice = document.getElementById('totalPrice');
+        const repairInputs = document.querySelectorAll('input[name="repairType"]');
+        const cards = document.querySelectorAll('.radio-card');
+        
+        // Поля в модалке
+        const modalStyle = document.getElementById('modalStyle');
+        const modalArea = document.getElementById('modalArea');
+        const modalTotal = document.getElementById('modalTotal');
+
+        // Расчет стоимости и отрисовка линии прогресса
+        function calculateCost() {
+            const currentArea = parseInt(areaRange.value);
+            areaValue.textContent = currentArea + " м²";
+
+            let pricePerMeter = 15000;
+            repairInputs.forEach(input => {
+                if (input.checked) {
+                    pricePerMeter = parseInt(input.value);
+                }
+            });
+
+            const total = currentArea * pricePerMeter;
+            totalPrice.textContent = total.toLocaleString('ru-RU');
+
+            // Закраска линии ползунка
+            const min = parseInt(areaRange.min) || 20;
+            const max = parseInt(areaRange.max) || 250;
+            const percent = ((currentArea - min) / (max - min)) * 100;
+            areaRange.style.setProperty('--progress', `${percent}%`);
+        }
+
+        // Переключение подсветки карточек
+        function updateCardFocus() {
+            repairInputs.forEach((input, index) => {
+                const card = document.getElementById(`card-${index + 1}`);
+                if (card) {
+                    if (input.checked) {
+                        card.classList.add('active-card');
+                    } else {
+                        card.classList.remove('active-card');
+                    }
+                }
+            });
+        }
+
+        // Клик по всей площади карточки активирует радиокнопку
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const radio = card.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.checked = true;
+                    calculateCost();
+                    updateCardFocus();
+                }
+            });
+        });
+
+        // Слушатели событий
+        areaRange.addEventListener('input', calculateCost);
+        repairInputs.forEach(input => {
+            input.addEventListener('change', () => {
+                calculateCost();
+                updateCardFocus();
+            });
+        });
+
+        // Работа с модальным окном
+        function openModal() {
+            const activeCard = document.querySelector('.radio-card.active-card');
+            const styleName = activeCard ? activeCard.querySelector('.title').textContent : 'Не выбран';
+            
+            const currentArea = areaRange.value + " м²";
+            const currentTotal = totalPrice.textContent + " ₽";
+            
+            if (modalStyle) modalStyle.textContent = styleName;
+            if (modalArea) modalArea.textContent = currentArea;
+            if (modalTotal) modalTotal.textContent = currentTotal;
+
+            document.getElementById('customModal').classList.add('modal-open');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.remove('modal-open');
+        }
+
+        // Логика слайдера картинок
+        const slides = document.querySelectorAll('.slide');
+        const labels = ["Living Room", "Kitchen Architecture", "Premium Bedroom"];
+        const slideLabel = document.getElementById('slideLabel');
+        let currentSlide = 0;
+
+        setInterval(() => {
+            if (slides.length > 0) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+                if (slideLabel) {
+                    slideLabel.textContent = `Concept // ${labels[currentSlide]}`;
+                }
+            }
+        }, 3000);
+
+        // Инициализация при старте
+        calculateCost();
+        updateCardFocus();
+    </script>
+</body>
+</html>
